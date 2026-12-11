@@ -7,6 +7,7 @@ export type Film = {
   cast: string[]
   genres: string[]
   countries: string[] // ISO codes, e.g. NG, US
+  language?: string // original language, e.g. en, ja
   overview: string
   tagline?: string
   rating?: number // TMDB vote average, 0–10

@@ -25,7 +25,7 @@ export const GENRE_IDS: Record<string, number> = {
 export type TListItem = {
   id: number; title: string; release_date?: string; genre_ids?: number[]
   poster_path?: string | null; backdrop_path?: string | null
-  vote_average?: number; vote_count?: number; overview?: string
+  vote_average?: number; vote_count?: number; overview?: string; original_language?: string
 }
 type TList = { results: TListItem[]; total_pages: number }
 type TImage = { file_path: string; width: number; iso_639_1: string | null; vote_average: number }
@@ -73,6 +73,7 @@ function fromDetail(d: TDetail): Film {
     director: d.credits?.crew.find((c) => c.job === 'Director')?.name ?? 'Unknown',
     cast: (d.credits?.cast ?? []).slice(0, 4).map((c) => c.name),
     genres: d.genres.map((g) => g.name),
+    language: d.original_language,
     countries: [...new Set([...(d.origin_country ?? []), ...(d.production_countries ?? []).map((c) => c.iso_3166_1)])],
     overview: d.overview ?? '',
     tagline: d.tagline || undefined,

@@ -31,7 +31,7 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
       <h1 className="display hero">
         What would you like <em>to&nbsp;see?</em>
       </h1>
-      <form className="glass panel mood" onSubmit={(e) => { e.preventDefault(); onGo() }}>
+      <form className={`glass panel mood${view === 'more' ? ' is-more' : ''}`} onSubmit={(e) => { e.preventDefault(); onGo() }}>
         {view === 'sentence' ? (
           <>
             <p className="sentence">
@@ -52,7 +52,7 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
             </div>
           </>
         ) : (
-          <div className="more">
+          <div className="more" tabIndex={-1}>
             <div className="more-head">
               <button type="button" className="icon-btn small" aria-label="Back to the sentence" onClick={() => setView('sentence')}><ArrowLeft size={20} /></button>
               <h2>Be more specific</h2>
