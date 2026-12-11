@@ -39,10 +39,10 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
       .catch(() => onBackdrop([]))
   }, [phase, onBackdrop])
   useEffect(() => {
-    if (phase === 'done') { onBackdrop(results.slice(0, 4).map((r) => r.film.backdrop)); return }
+    if (phase === 'done') { onBackdrop(results.slice(0, 4).map((r) => r.film.backdropSm)); return }
     if (phase !== 'play' || !round) return
     if (picked !== null) onBackdrop([answerFilm(round).backdrop])
-    else onBackdrop(round.type === 'versus' ? round.films.map((f) => f.backdrop) : round.options.map((f) => f.backdrop))
+    else onBackdrop(round.type === 'versus' ? round.films.map((f) => f.backdropSm) : round.options.map((f) => f.backdropSm))
   }, [phase, round, picked, results, onBackdrop])
 
   async function start() {

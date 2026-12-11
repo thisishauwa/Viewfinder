@@ -66,7 +66,8 @@ function fromDetail(d: TDetail): Film {
     rating: d.vote_average,
     budget: d.budget || undefined,
     revenue: d.revenue || undefined,
-    backdrop: backdropUrl(d.backdrop_path),
+    backdrop: backdropUrl(d.backdrop_path, 'original'),
+    backdropSm: backdropUrl(d.backdrop_path),
     poster: d.poster_path ? `${IMG}w342${d.poster_path}` : undefined,
     trailer: pickTrailer(d.videos?.results),
   }

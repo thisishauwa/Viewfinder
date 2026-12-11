@@ -37,3 +37,6 @@ export const Shuffle = ({ size }: P) => (
 export const Undo = ({ size }: P) => (
   <svg {...base(size)}><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
 )
+export const ArrowRight = ({ size }: P) => (
+  <svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+)

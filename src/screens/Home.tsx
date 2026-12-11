@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { FilmPicker, Picker } from '../components/Picker'
-import { Reel, Sliders } from '../components/Icons'
+import { ArrowLeft, ArrowRight, Sliders } from '../components/Icons'
 import { COUNTRIES, DECADES, EMPTY_MORE, FEELS, GOOD_FOR, GOTS, LENGTHS, moreCount } from '../lib/mood'
 import type { MoodChoice, More } from '../lib/types'
 
@@ -9,8 +9,19 @@ type Props = { mood: MoodChoice; setMood: (m: MoodChoice) => void; onGo: () => v
 // Split plain text into words so the sentence wraps cleanly around the chips.
 const words = (t: string) => t.split(' ').map((w, i) => <span key={i} className="w">{w}</span>)
 
+function summary(m: More) {
+  const bits = [
+    ...m.genres,
+    m.decade !== 'any' ? `${m.decade.slice(2)}s` : '',
+    m.length !== 'any' ? LENGTHS[m.length].toLowerCase() : '',
+    m.country !== 'any' ? `from ${COUNTRIES[m.country]}` : '',
+    m.gems ? 'hidden gems' : '',
+  ].filter(Boolean)
+  return bits.join(' · ')
+}
+
 export function Home({ mood, setMood, onGo, busy, error }: Props) {
-  const [open, setOpen] = useState(moreCount(mood.more) > 0)
+  const [view, setView] = useState<'sentence' | 'more'>('sentence')
   const set = (patch: Partial<MoodChoice>) => setMood({ ...mood, ...patch })
   const setMore = (patch: Partial<More>) => set({ more: { ...mood.more, ...patch } })
   const n = moreCount(mood.more)
@@ -21,24 +32,32 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
         What would you like <em>to&nbsp;see?</em>
       </h1>
       <form className="glass panel mood" onSubmit={(e) => { e.preventDefault(); onGo() }}>
-        <div className="mood-body">
-        <p className="sentence">
-          {words('In the mood for a film that feels')}
-          <Picker label="Feels" value={mood.feel} options={FEELS} onChange={(feel) => set({ feel })} />
-          {words('Something that’s got')}
-          <Picker label="Has" value={mood.got} options={GOTS} onChange={(got) => set({ got, more: { ...mood.more, genres: mood.more.genres.filter((g) => g !== got) } })} />
-          {words('and is good for')}
-          <Picker label="Good for" value={mood.goodFor} options={GOOD_FOR} onChange={(goodFor) => set({ goodFor })} />
-          {words('kind of like')}
-          <FilmPicker value={mood.like} onChange={(like) => set({ like })} />
-        </p>
-
-        <button type="button" className="more-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <Sliders size={20} /> Be more specific{n > 0 && <span className="count-badge">{n}</span>}
-        </button>
-
-        {open && (
+        {view === 'sentence' ? (
+          <>
+            <p className="sentence">
+              {words('In the mood for a film that feels')}
+              <Picker label="Feels" value={mood.feel} options={FEELS} onChange={(feel) => set({ feel })} />
+              {words('Something that’s got')}
+              <Picker label="Has" value={mood.got} options={GOTS} onChange={(got) => set({ got, more: { ...mood.more, genres: mood.more.genres.filter((g) => g !== got) } })} />
+              {words('and is good for')}
+              <Picker label="Good for" value={mood.goodFor} options={GOOD_FOR} onChange={(goodFor) => set({ goodFor })} />
+              {words('kind of like')}
+              <FilmPicker value={mood.like} onChange={(like) => set({ like })} />
+            </p>
+            <div className="more-row">
+              <button type="button" className="more-toggle" onClick={() => setView('more')}>
+                <Sliders size={20} /> Be more specific{n > 0 && <span className="count-badge">{n}</span>}
+              </button>
+              {n > 0 && <p className="more-summary">{summary(mood.more)}</p>}
+            </div>
+          </>
+        ) : (
           <div className="more">
+            <div className="more-head">
+              <button type="button" className="icon-btn small" aria-label="Back to the sentence" onClick={() => setView('sentence')}><ArrowLeft size={20} /></button>
+              <h2>Be more specific</h2>
+              {n > 0 && <button type="button" className="link-btn quiet" onClick={() => set({ more: EMPTY_MORE })}>Clear all</button>}
+            </div>
             <Group label="Also has">
               {GOTS.filter((g) => g !== mood.got).map((g) => (
                 <Toggle key={g} on={mood.more.genres.includes(g)}
@@ -59,27 +78,28 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
                 <Toggle key={k} on={mood.more.length === k} onClick={() => setMore({ length: k })}>{v}</Toggle>
               ))}
             </Group>
-            <Group label="From">
-              {Object.entries(COUNTRIES).map(([k, v]) => (
-                <Toggle key={k} on={mood.more.country === k} onClick={() => setMore({ country: k })}>{v}</Toggle>
-              ))}
-            </Group>
-            <label className="switch">
-              <input type="checkbox" checked={mood.more.gems} onChange={(e) => setMore({ gems: e.target.checked })} />
-              <span className="track" aria-hidden="true" />
-              <span>Hidden gems only <span className="label">(fewer people have seen these)</span></span>
-            </label>
-            {n > 0 && (
-              <button type="button" className="link-btn quiet" onClick={() => set({ more: EMPTY_MORE })}>Clear these</button>
-            )}
+            <div className="more-foot">
+              <span className="inline-field">
+                <span className="legend">From</span>
+                <Picker label="From" value={mood.more.country} options={COUNTRIES} onChange={(country) => setMore({ country })} className="small" />
+              </span>
+              <label className="switch">
+                <input type="checkbox" checked={mood.more.gems} onChange={(e) => setMore({ gems: e.target.checked })} />
+                <span className="track" aria-hidden="true" />
+                <span>Hidden gems only</span>
+              </label>
+            </div>
           </div>
         )}
-        </div>
 
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn block go" type="submit" disabled={busy}>
-          {busy ? 'Finding your film…' : 'show me the money'} <Reel />
-        </button>
+        {view === 'more' ? (
+          <button key="done" className="btn block" type="button" onClick={() => setView('sentence')}>Done</button>
+        ) : (
+          <button key="go" className="btn block go" type="submit" disabled={busy}>
+            {busy ? 'Finding your film…' : 'show me the money'} {!busy && <ArrowRight />}
+          </button>
+        )}
       </form>
     </section>
   )

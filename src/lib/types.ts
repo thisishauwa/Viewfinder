@@ -12,7 +12,8 @@ export type Film = {
   rating?: number // TMDB vote average, 0–10
   revenue?: number
   budget?: number
-  backdrop?: string
+  backdrop?: string // full resolution, for a single still
+  backdropSm?: string // 1280px, for split and mosaic
   poster?: string
   trailer?: string // YouTube key
 }

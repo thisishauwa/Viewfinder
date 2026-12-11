@@ -8,7 +8,7 @@
   --field: #3d3d3d;
   --field-hover: #474747;
   --ink: #ffffff;
-  --muted: #b5b5b5;      /* 8.7:1 on --bg */
+  --muted: #c4c4c4;      /* 10:1 on --bg, 7:1+ on the glass */
   --hint: #b0b0b0;       /* 4.6:1 on --field */
   --line: rgba(255, 255, 255, 0.16);
   --glass: rgba(22, 22, 22, 0.58);
@@ -49,7 +49,6 @@ a { color: inherit; }
 .display em, .title em { font-style: italic; }
 .title { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: 1; }
 .label { font-size: 15px; color: var(--muted); }
-.wordmark { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -76,15 +75,34 @@ a { color: inherit; }
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 .icon-btn:hover { background: rgba(255, 255, 255, 0.32); }
+.icon-btn.small { width: 40px; height: 40px; }
 
-/* ---------- glass panel ---------- */
+/* ---------- liquid glass ----------
+   A darkened, saturated blur of the still behind it (so white text always
+   reads), a bright rim that catches light along the top edge, and a soft
+   specular sheen in the upper-left corner. */
 .glass {
-  background: var(--glass);
-  border: 1px solid var(--line);
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(28, 28, 28, 0.40) 0%, rgba(12, 12, 12, 0.58) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--r-panel);
-  backdrop-filter: blur(28px) saturate(120%);
-  -webkit-backdrop-filter: blur(28px) saturate(120%);
-  padding: clamp(24px, 3vw, 44px);
+  backdrop-filter: blur(22px) saturate(175%) brightness(0.88);
+  -webkit-backdrop-filter: blur(22px) saturate(175%) brightness(0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+  padding: clamp(24px, 3vw, 40px);
+}
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 70% at 15% 0%, rgba(255, 255, 255, 0.13), transparent 55%);
+}
+.glass::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; padding: 1px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.06) 35%, rgba(255, 255, 255, 0.04) 70%, rgba(255, 255, 255, 0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
 }
 
 /* ---------- fields ---------- */
@@ -104,8 +122,9 @@ a { color: inherit; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 44px; padding: 0 20px;
-  border-radius: var(--r-pill); border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.14); color: var(--ink);
+  border-radius: var(--r-pill); border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16); color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   font-size: inherit; white-space: nowrap;
 }
 .chip:hover { background: rgba(255, 255, 255, 0.22); }
