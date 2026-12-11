@@ -185,7 +185,7 @@ button.trailer { border: 0; cursor: pointer; }
 .opt-card[aria-disabled='true'] { cursor: default; }
 .opt-card .opt-title { font-size: 17px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .opt-card .yr { font-size: 14px; }
-.opt-card .mini { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; margin-bottom: 4px; }
+.opt-card .mini { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; margin-bottom: 4px; background: #333 center / cover no-repeat; }
 .opt-card .val { font-family: var(--serif); font-size: 34px; line-height: 1; }
 .opt-card.right { background: #fff; color: #262626; border-color: #fff; }
 .opt-card.right .yr { color: #555; }
@@ -200,6 +200,78 @@ button.trailer { border: 0; cursor: pointer; }
 .mark.ok { background: #fff; color: #262626; border: 0; }
 
 /* ---------- narrow screens: her original mobile layout ---------- */
+/* ---------- game show: new round types ---------- */
+.intro-lede { font-size: 18px; color: #fff; }
+.kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kinds li { padding: 7px 12px; border-radius: var(--r-pill); border: 1px solid rgba(255,255,255,.2); font-size: 14px; background: rgba(255,255,255,.04); }
+.recap .pts { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 15px; min-width: 3ch; text-align: right; }
+.versus.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.versus.four .opt-card .mini { aspect-ratio: 16 / 9; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt-card.tl { position: relative; width: 100%; height: 100%; }
+.opt-card.tl.set { border-color: #fff; background: rgba(255,255,255,.14); }
+.tl-num {
+  position: absolute; top: 10px; left: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px;
+  background: rgba(0,0,0,.55); border: 1.5px dashed rgba(255,255,255,.6); color: #fff;
+}
+.opt-card.tl.set .tl-num { background: #fff; color: #1e1e1e; border: 0; }
+.opt-card.tl.right .tl-num { background: #fff; color: #1e1e1e; }
+.opt-card.tl.wrong { border-style: dashed; }
+.year-pick { display: grid; gap: 12px; justify-items: center; }
+.year-big { font-family: var(--serif); font-size: 84px; line-height: 1; font-variant-numeric: tabular-nums; }
+.year-pick input[type='range'] { width: 100%; accent-color: #fff; height: 32px; }
+.year-steps { display: flex; gap: 10px; }
+
+/* ---------- frame by frame ---------- */
+.frames > .hero-col { width: 100%; }
+.frame-box {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; overflow: hidden; border-radius: 24px;
+  background: #111; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 80px rgba(0,0,0,.5);
+}
+.frame-img { position: absolute; inset: 0; background: center / cover no-repeat; transition: transform 0.6s ease; }
+.looks { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.looks li { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
+.looks li.used { background: rgba(255,255,255,.55); }
+.looks li.now { background: #fff; }
+.hints { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 17px; }
+.hints li::before { content: '→ '; color: var(--muted); }
+.reveal-title { font-size: 24px; font-weight: 600; line-height: 1.2; }
+
+/* ---------- typed guesses ---------- */
+.guess { display: grid; gap: 10px; }
+.guess-field { display: grid; gap: 6px; }
+.guess .search { margin: 0; min-height: 52px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+.guess .search input { font-size: 17px; }
+.guess-list { display: grid; gap: 2px; padding: 6px; border-radius: 18px; background: #222; border: 1px solid rgba(255,255,255,.16); }
+.guess-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wrong { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.wrong li { font-size: 14px; padding: 4px 10px; border-radius: var(--r-pill); text-decoration: line-through; color: var(--muted); border: 1px dashed rgba(255,255,255,.3); }
+.skip { margin-left: auto; }
+
+/* ---------- plot detective ---------- */
+.case-file { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.clue {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font-size: 17px;
+  animation: clue-in 0.35s ease both;
+}
+.clue.keyword { font-family: var(--serif); font-size: 22px; font-style: italic; }
+.clue.late { opacity: 0.6; }
+.clue-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1e1e1e; font: 600 13px/1 var(--sans); font-style: normal; }
+@keyframes clue-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- games page ---------- */
+.game-list { gap: 10px; }
+.game-card {
+  display: flex; align-items: center; gap: 16px; padding: 18px 18px 18px 20px; border-radius: 24px; text-decoration: none;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); transition: background .2s ease;
+}
+.game-card:hover { background: rgba(255,255,255,.13); }
+.game-text { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.game-name { font-family: var(--serif); font-size: 30px; line-height: 1.05; }
+.game-best { font-size: 13px; color: #fff; opacity: .8; }
+
 /* ---------- desktop: everything fits one screen, nothing scrolls ----------
    Panels sit on the bottom edge, so when content changes (a verdict, another
    pick) it grows upwards and the headline above never jumps down. */
@@ -207,8 +279,16 @@ button.trailer { border: 0; cursor: pointer; }
   html, body, #root { height: 100%; overflow: hidden; }
   .shell { height: 100dvh; min-height: 0; }
   .stage { min-height: 0; padding-bottom: clamp(24px, 4vh, 48px); }
-  .split { height: 100%; min-height: 0; align-items: end; }
-  .split > .panel, .split > .glass { max-height: 100%; }
+  .split { height: 100%; min-height: 0; align-items: end; grid-template-rows: minmax(0, 1fr); }
+  .split > .panel, .split > .glass { max-height: 100%; min-height: 0; }
+  /* A panel taller than the screen scrolls inside itself; its button stays pinned. */
+  .split > .glass:not(.mood) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 0; }
+  .split > .glass:not(.mood)::-webkit-scrollbar { display: none; }
+  .split > .glass:not(.mood) > .panel-foot, .split > .glass:not(.mood) > :last-child {
+    position: sticky; bottom: 0; z-index: 2; margin-inline: -30px; padding: 14px 30px 26px;
+    background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.85) 22px, rgba(10,10,10,.92) 100%);
+  }
+  .timeline .opt-card .mini { aspect-ratio: 16 / 7; }
   /* Be more specific: the options scroll inside the panel; Done stays put. */
   .panel.mood.is-more { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
   .panel.mood.is-more .more {
@@ -309,6 +389,15 @@ button.trailer { border: 0; cursor: pointer; }
   .verdict .label { font-size: 14px; }
   .rundown li { font-size: 17px; padding: 10px 0; }
   .rundown .num { font-size: 26px; }
+
+  /* New games */
+  .frames > .hero-col { padding: 12px 16px 14px; }
+  .frame-box { border-radius: 18px; max-height: none; aspect-ratio: 4 / 3; }
+  .year-big { font-size: 64px; }
+  .clue.keyword { font-size: 19px; }
+  .game-name { font-size: 26px; }
+  .game-card { padding: 16px; }
+  .timeline { gap: 8px; }
 
   /* Watchlist: the list scrolls under a fixed header */
   .watchlist { height: 100%; min-height: 0; padding: 16px 16px 0; gap: 18px; grid-template-rows: auto auto minmax(0, 1fr); }

@@ -21,8 +21,10 @@ const write = (key: string, value: unknown) => {
 export const getWatchlist = () => read<WatchItem[]>('vf.watchlist', [])
 export const saveWatchlist = (items: WatchItem[]) => write('vf.watchlist', items)
 
-export const getBest = () => read<number>('vf.best', 0)
-export const setBest = (n: number) => write('vf.best', n)
+// Best scores, one per game ('show' keeps the original key so old scores carry over).
+const bestKey = (game: string) => (game === 'show' ? 'vf.best' : `vf.best.${game}`)
+export const getBest = (game = 'show') => read<number>(bestKey(game), 0)
+export const setBest = (game: string, n: number) => write(bestKey(game), n)
 
 // Films already recommended this session (newest last), so they aren't repeated.
 // Kept in memory, and mirrored to sessionStorage so a refresh remembers them too.

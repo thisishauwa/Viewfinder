@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Close, Menu } from './Icons'
 import './shell.css'
 
-export type Route = 'home' | 'pick' | 'show' | 'watchlist'
+export type Route = 'home' | 'pick' | 'games' | 'show' | 'frames' | 'plot' | 'watchlist'
 
 const NAV: { route: Route; label: string }[] = [
   { route: 'home', label: 'Pick a film' },
-  { route: 'show', label: 'Game show' },
+  { route: 'games', label: 'Games' },
   { route: 'watchlist', label: 'Watchlist' },
 ]
 
@@ -21,7 +21,8 @@ export function Logo() {
 export function Shell({ route, children }: { route: Route; children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
-  const current = (r: Route) => route === r || (route === 'pick' && r === 'home')
+  const GAME_ROUTES: Route[] = ['games', 'show', 'frames', 'plot']
+  const current = (r: Route) => route === r || (route === 'pick' && r === 'home') || (r === 'games' && GAME_ROUTES.includes(route))
 
   // Close the phone menu on navigation, Escape, or a tap outside it.
   useEffect(() => setOpen(false), [route])

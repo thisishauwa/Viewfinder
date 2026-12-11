@@ -15,7 +15,8 @@ export function Backdrop({ images, mono }: Props) {
   const [layers, setLayers] = useState<Layer[]>([])
 
   useEffect(() => {
-    if (!list.length) return
+    // No stills (a guessing game hiding the answer): clear the screen.
+    if (!list.length) { setLayers([]); return }
     setLayers((ls) => (ls.length && ls[ls.length - 1].list.join('|') === key ? ls : [...ls.slice(-1), { id: ++seq.current, list, ready: false }]))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])

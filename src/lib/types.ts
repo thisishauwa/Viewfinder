@@ -5,6 +5,11 @@ export type Film = {
   runtime: number // minutes
   director: string
   cast: string[]
+  castIds: number[]
+  characters: string[] // same order as cast
+  directorId?: number
+  keywords: { id: number; name: string }[]
+  stills: string[] // textless stills, 1280px
   genres: string[]
   countries: string[] // ISO codes, e.g. NG, US
   language?: string // original language, e.g. en, ja

@@ -7,12 +7,15 @@ import { getFilm } from './lib/tmdb'
 import type { Film, MoodChoice, WatchItem } from './lib/types'
 import { Home } from './screens/Home'
 import { Pick } from './screens/Pick'
+import { Frames } from './screens/Frames'
+import { Games } from './screens/Games'
+import { Plot } from './screens/Plot'
 import { Show } from './screens/Show'
 import { Splash } from './screens/Splash'
 import { Watchlist } from './screens/Watchlist'
 import './screens/screens.css'
 
-const ROUTES: Route[] = ['home', 'pick', 'show', 'watchlist']
+const ROUTES: Route[] = ['home', 'pick', 'games', 'show', 'frames', 'plot', 'watchlist']
 const readHash = (): Route => {
   const h = location.hash.slice(1) as Route
   return ROUTES.includes(h) ? h : 'home'
@@ -85,7 +88,8 @@ export default function App() {
 
   if (splash) return <Splash />
 
-  const stills = route === 'pick' ? [film?.backdrop] : route === 'show' ? gameStills : [likeStill]
+  const gameRoute = route === 'games' || route === 'show' || route === 'frames' || route === 'plot'
+  const stills = route === 'pick' ? [film?.backdrop] : gameRoute ? gameStills : [likeStill]
 
   return (
     <>
@@ -95,7 +99,10 @@ export default function App() {
         {route === 'pick' && film && (
           <Pick film={film} mood={mood} busy={busy} error={error} saved={list.some((i) => i.id === film.id)} onAnother={find} onSave={() => save(film)} />
         )}
+        {route === 'games' && <Games onBackdrop={onBackdrop} />}
         {route === 'show' && <Show onBackdrop={onBackdrop} onSave={save} savedIds={list.map((i) => i.id)} />}
+        {route === 'frames' && <Frames onBackdrop={onBackdrop} onSave={save} savedIds={list.map((i) => i.id)} />}
+        {route === 'plot' && <Plot onBackdrop={onBackdrop} onSave={save} savedIds={list.map((i) => i.id)} />}
         {route === 'watchlist' && (
           <Watchlist
             items={list}

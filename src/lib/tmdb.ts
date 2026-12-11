@@ -27,7 +27,7 @@ export type TListItem = {
   poster_path?: string | null; backdrop_path?: string | null
   vote_average?: number; vote_count?: number; overview?: string; original_language?: string
 }
-type TList = { results: TListItem[]; total_pages: number }
+type TList = { results: TListItem[]; total_pages: number; total_results?: number }
 type TImage = { file_path: string; width: number; iso_639_1: string | null; vote_average: number }
 type TVideo = { site: string; type: string; key: string; official?: boolean; iso_639_1?: string }
 type TDetail = TListItem & {
@@ -38,7 +38,8 @@ type TDetail = TListItem & {
   genres: { id: number; name: string }[]
   origin_country?: string[]
   production_countries?: { iso_3166_1: string }[]
-  credits?: { cast: { name: string }[]; crew: { job: string; name: string }[] }
+  credits?: { cast: { id: number; name: string; character?: string }[]; crew: { id: number; job: string; name: string }[] }
+  keywords?: { keywords: { id: number; name: string }[] }
   videos?: { results: TVideo[] }
   images?: { backdrops: TImage[] }
 }
@@ -71,7 +72,12 @@ function fromDetail(d: TDetail): Film {
     year: yearOf(d.release_date),
     runtime: d.runtime ?? 0,
     director: d.credits?.crew.find((c) => c.job === 'Director')?.name ?? 'Unknown',
+    directorId: d.credits?.crew.find((c) => c.job === 'Director')?.id,
     cast: (d.credits?.cast ?? []).slice(0, 4).map((c) => c.name),
+    castIds: (d.credits?.cast ?? []).slice(0, 4).map((c) => c.id),
+    characters: (d.credits?.cast ?? []).slice(0, 4).map((c) => c.character ?? ''),
+    keywords: d.keywords?.keywords ?? [],
+    stills: (d.images?.backdrops ?? []).filter((b) => !b.iso_639_1 && b.width >= 1280).slice(0, 12).map((b) => `${IMG}w1280${b.file_path}`),
     genres: d.genres.map((g) => g.name),
     language: d.original_language,
     countries: [...new Set([...(d.origin_country ?? []), ...(d.production_countries ?? []).map((c) => c.iso_3166_1)])],
@@ -92,7 +98,7 @@ export async function getFilm(id: number): Promise<Film> {
   const hit = detailCache.get(id)
   if (hit) return hit
   const film = fromDetail(await get<TDetail>(`movie/${id}`, {
-    append_to_response: 'credits,videos,images',
+    append_to_response: 'credits,videos,images,keywords',
     include_video_language: 'en,null',
     include_image_language: 'null',
   }))
@@ -130,4 +136,28 @@ export async function recommendationsFor(id: number): Promise<TListItem[]> {
   ])
   const seen = new Set<number>()
   return [...a.results, ...b.results].filter((r) => (seen.has(r.id) ? false : (seen.add(r.id), true)))
+}
+
+// ---- People -------------------------------------------------------------
+export type Credit = TListItem & { job?: string; order?: number; character?: string }
+export async function personCredits(id: number): Promise<{ cast: Credit[]; crew: Credit[] }> {
+  return get<{ cast: Credit[]; crew: Credit[] }>(`person/${id}/movie_credits`)
+}
+
+// How many films share a keyword: big numbers are vague clues, small ones specific.
+const kwCache = new Map<number, number>()
+export async function keywordReach(id: number): Promise<number> {
+  const hit = kwCache.get(id)
+  if (hit !== undefined) return hit
+  const r = await get<TList>('discover/movie', { with_keywords: id, include_adult: 'false' }).catch(() => ({ total_results: 0 } as TList))
+  kwCache.set(id, r.total_results ?? 0)
+  return r.total_results ?? 0
+}
+
+// Well-known films from every era, for the games.
+export async function popularAcrossEras(perEra = 4): Promise<TListItem[]> {
+  const eras: [string, string][] = [['1930-01-01', '1969-12-31'], ['1970-01-01', '1994-12-31'], ['1995-01-01', '2009-12-31'], ['2010-01-01', '2026-12-31']]
+  const lists = await Promise.all(eras.map(([from, to]) =>
+    discover({ sort_by: 'vote_count.desc', 'vote_count.gte': 1500, 'primary_release_date.gte': from, 'primary_release_date.lte': to }, perEra).catch(() => [] as TListItem[])))
+  return [...new Map(lists.flat().filter((r) => r.backdrop_path).map((r) => [r.id, r])).values()]
 }
