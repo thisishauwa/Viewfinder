@@ -105,7 +105,7 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
             {results.map((r, n) => (
               <li key={n}>
                 <span className={`mark ${r.right ? 'ok' : ''}`}>{r.right ? <Check size={18} /> : <Close size={18} />}</span>
-                <span className="grow">{r.film.title} <span className="yr">{r.film.year}</span></span>
+                <span className="grow" title={r.film.title}>{r.film.title} <span className="yr">{r.film.year}</span></span>
                 <button type="button" className="pill-btn" disabled={savedIds.includes(r.film.id)} onClick={() => onSave(r.film)}>
                   {savedIds.includes(r.film.id) ? 'Saved' : 'Save'}
                 </button>
@@ -151,7 +151,7 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
                 {round.type === 'versus' && (
                   <span className="mini" style={{ background: f.poster ? `center/cover url(${f.poster})` : '#333' }} />
                 )}
-                <span className="opt-title">{f.title}</span>
+                <span className="opt-title" title={f.title}>{f.title}</span>
                 {round.type === 'versus' && picked !== null && <span className="val">{versusValue(round.kind, f)}</span>}
                 {(round.type === 'cast' || round.type === 'line') && <span className="yr">{f.year}</span>}
               </button>

@@ -39,7 +39,7 @@ export function Watchlist({ items, onToggle, onRemove }: Props) {
                 <span className="poster drawn">{i.title}</span>
               )}
               <div className="meta">
-                <p className="wl-title">{i.title} <span className="yr">{i.year}</span></p>
+                <p className="wl-title" title={i.title}>{i.title} <span className="yr">{i.year}</span></p>
                 <p className="label">{i.genres.slice(0, 2).join(', ')}</p>
                 <p className="label small">{hm(i.runtime)}</p>
               </div>

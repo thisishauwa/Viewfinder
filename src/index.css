@@ -8,7 +8,7 @@
   --field: #3d3d3d;
   --field-hover: #474747;
   --ink: #ffffff;
-  --muted: #c4c4c4;      /* 10:1 on --bg, 7:1+ on the glass */
+  --muted: #dcdcdc;      /* 12:1+ on the glass */
   --hint: #b0b0b0;       /* 4.6:1 on --field */
   --line: rgba(255, 255, 255, 0.16);
   --glass: rgba(22, 22, 22, 0.58);
@@ -83,11 +83,11 @@ a { color: inherit; }
    specular sheen in the upper-left corner. */
 .glass {
   position: relative; isolation: isolate;
-  background: linear-gradient(180deg, rgba(28, 28, 28, 0.40) 0%, rgba(12, 12, 12, 0.58) 100%);
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.62) 0%, rgba(8, 8, 8, 0.76) 100%);
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--r-panel);
-  backdrop-filter: blur(22px) saturate(175%) brightness(0.88);
-  -webkit-backdrop-filter: blur(22px) saturate(175%) brightness(0.88);
+  backdrop-filter: blur(24px) saturate(160%) brightness(0.75);
+  -webkit-backdrop-filter: blur(24px) saturate(160%) brightness(0.75);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.38),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
@@ -96,7 +96,7 @@ a { color: inherit; }
 }
 .glass::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  background: radial-gradient(120% 70% at 15% 0%, rgba(255, 255, 255, 0.13), transparent 55%);
+  background: radial-gradient(120% 70% at 15% 0%, rgba(255, 255, 255, 0.09), transparent 55%);
 }
 .glass::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; padding: 1px;
@@ -127,8 +127,8 @@ a { color: inherit; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   font-size: inherit; max-width: 100%; text-align: left;
 }
-/* Long film titles wrap inside the chip instead of running off the screen. */
-.chip { overflow-wrap: anywhere; text-wrap: balance; padding-block: 6px; border-radius: 24px; }
+/* Long film titles stay on one line and end in "…" (full title on hover). */
+.chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip:hover { background: rgba(255, 255, 255, 0.22); }
 .chip[aria-expanded='true'] { background: var(--ink); color: #262626; }
 

@@ -70,8 +70,8 @@ export function Picker({ label, value, options, onChange, className }: Props) {
   const shown = entries.find(([k]) => k === value)?.[1] ?? value
   return (
     <>
-      <button ref={anchor} type="button" className={`chip ${className ?? ''}`} aria-expanded={open} aria-controls={id} aria-label={`${label}: ${shown}`} onClick={() => setOpen(!open)}>
-        {shown}
+      <button ref={anchor} type="button" className={`chip ${className ?? ''}`} aria-expanded={open} aria-controls={id} aria-label={`${label}: ${shown}`} title={shown} onClick={() => setOpen(!open)}>
+        <span className="chip-text">{shown}</span>
       </button>
       <Floating open={open} popRef={pop} style={style} id={id} label={label}>
         {entries.map(([k, v]) => (
@@ -100,8 +100,8 @@ export function FilmPicker({ value, onChange }: FilmProps) {
   }, [q, open])
   return (
     <>
-      <button ref={anchor} type="button" className="chip" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        {value ? `${value.title} (${value.year})` : 'any film'}
+      <button ref={anchor} type="button" className="chip" aria-expanded={open} aria-controls={id} title={value ? `${value.title} (${value.year})` : undefined} onClick={() => setOpen(!open)}>
+        <span className="chip-text">{value ? `${value.title} (${value.year})` : 'any film'}</span>
       </button>
       <Floating open={open} popRef={pop} style={{ ...style, width: style.maxWidth }} id={id} className="wide">
         <label className="search">

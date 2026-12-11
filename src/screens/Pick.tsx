@@ -26,7 +26,7 @@ export function Pick({ film, mood, saved, busy, error, onAnother, onSave }: Prop
       </div>
       <article className="glass panel pick" aria-live="polite" aria-busy={busy}>
         <header>
-          <h2 className="film-title">{film.title}, <span className="yr">{film.year}</span></h2>
+          <h2 className="film-title" title={`${film.title}, ${film.year}`}>{film.title}, <span className="yr">{film.year}</span></h2>
           <p className="label">Dir. <strong className="ink">{film.director}</strong> · {hm(film.runtime)} · {film.genres.slice(0, 2).join(', ')}</p>
         </header>
         {film.trailer ? (

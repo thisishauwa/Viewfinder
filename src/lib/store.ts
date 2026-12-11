@@ -23,3 +23,15 @@ export const saveWatchlist = (items: WatchItem[]) => write('vf.watchlist', items
 
 export const getBest = () => read<number>('vf.best', 0)
 export const setBest = (n: number) => write('vf.best', n)
+
+// Films already recommended this session (newest last), so they aren't repeated.
+// Kept in memory, and mirrored to sessionStorage so a refresh remembers them too.
+const SHOWN = 'vf.shown'
+let shown: number[] = (() => {
+  try { return JSON.parse(sessionStorage.getItem(SHOWN) ?? '[]') as number[] } catch { return [] }
+})()
+export const getShown = () => [...shown]
+export const addShown = (id: number) => {
+  shown = [...shown.filter((x) => x !== id), id].slice(-300)
+  try { sessionStorage.setItem(SHOWN, JSON.stringify(shown)) } catch { /* ignore */ }
+}

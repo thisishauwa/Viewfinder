@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Backdrop } from './components/Backdrop'
 import { Shell, type Route } from './components/Shell'
 import { EMPTY_MORE, recommend } from './lib/mood'
-import { getWatchlist, saveWatchlist } from './lib/store'
+import { addShown, getShown, getWatchlist, saveWatchlist } from './lib/store'
 import { getFilm } from './lib/tmdb'
 import type { Film, MoodChoice, WatchItem } from './lib/types'
 import { Home } from './screens/Home'
@@ -32,7 +32,6 @@ export default function App() {
   const [route, setRoute] = useState<Route>(readHash)
   const [mood, setMood] = useState<MoodChoice>(DEFAULT_MOOD)
   const [film, setFilm] = useState<Film | null>(null)
-  const [seen, setSeen] = useState<number[]>([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [list, setList] = useState<WatchItem[]>(getWatchlist)
@@ -56,21 +55,26 @@ export default function App() {
   }, [splash])
   useEffect(() => { if (route === 'pick' && !film) go('home') }, [route, film])
   useEffect(() => { window.scrollTo(0, 0); setError(null) }, [route])
-  // A new sentence starts a fresh run of picks.
-  useEffect(() => { setSeen([]) }, [mood])
 
-  const find = useCallback(async (exclude: number[]) => {
+  // Every film shown this session is remembered and never picked again,
+  // whether you hit "another pick" or start over with a new sentence.
+  const find = useCallback(async () => {
     setBusy(true); setError(null)
     try {
-      const f = await recommend(mood, exclude)
+      const shown = getShown()
+      let f = await recommend(mood, shown)
+      // Run out of fresh films for this exact sentence? Allow older ones back,
+      // but still never the film that's on screen right now.
+      if (!f && shown.length) f = await recommend(mood, film ? [film.id] : [])
       if (!f) { setError('Nothing fits all of that. Try loosening one choice.'); return }
-      setFilm(f); setSeen([...exclude, f.id]); go('pick')
+      addShown(f.id)
+      setFilm(f); go('pick')
     } catch {
       setError('Couldn’t reach the film library just now. Check your connection and try again.')
     } finally {
       setBusy(false)
     }
-  }, [mood])
+  }, [mood, film])
 
   const updateList = (next: WatchItem[]) => { setList(next); saveWatchlist(next) }
   const save = (f: Film) => {
@@ -87,9 +91,9 @@ export default function App() {
     <>
       {route !== 'watchlist' && <Backdrop images={stills} mono={route === 'home'} />}
       <Shell route={route}>
-        {route === 'home' && <Home mood={mood} setMood={setMood} onGo={() => find([])} busy={busy} error={error} />}
+        {route === 'home' && <Home mood={mood} setMood={setMood} onGo={find} busy={busy} error={error} />}
         {route === 'pick' && film && (
-          <Pick film={film} mood={mood} busy={busy} error={error} saved={list.some((i) => i.id === film.id)} onAnother={() => find(seen)} onSave={() => save(film)} />
+          <Pick film={film} mood={mood} busy={busy} error={error} saved={list.some((i) => i.id === film.id)} onAnother={find} onSave={() => save(film)} />
         )}
         {route === 'show' && <Show onBackdrop={onBackdrop} onSave={save} savedIds={list.map((i) => i.id)} />}
         {route === 'watchlist' && (
