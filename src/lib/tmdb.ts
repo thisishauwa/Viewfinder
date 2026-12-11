@@ -1,7 +1,7 @@
 import type { Film } from './types'
 
 // Every TMDB call goes through /api/tmdb, a tiny proxy that adds your token
-// server-side (vite.config.ts in dev, api/tmdb/[...path].ts on Vercel).
+// server-side (vite.config.ts in dev, api/tmdb.ts on Vercel).
 
 const IMG = 'https://image.tmdb.org/t/p/'
 

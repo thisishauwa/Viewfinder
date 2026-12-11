@@ -140,7 +140,7 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
             {round.clues.slice(0, clues).map((c, n) => <li key={n}>{c}</li>)}
           </ol>
         )}
-        {round.type === 'cast' && <p className="names">{round.names.join(' · ')}</p>}
+        {round.type === 'cast' && <p className="cast-names">{round.names.join(' · ')}</p>}
         {round.type === 'line' && <blockquote className="quote">“{round.line}”</blockquote>}
 
         <div className={round.type === 'versus' ? 'versus' : 'options'}>

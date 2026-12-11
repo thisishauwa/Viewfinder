@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
   // Only used if your network makes you go through a proxy (HTTPS_PROXY set).
   const outbound = process.env.HTTPS_PROXY || process.env.https_proxy
   return {
-    base: './',
+    base: '/',
     plugins: [react()],
     server: {
       proxy: token

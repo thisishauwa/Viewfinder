@@ -151,7 +151,7 @@ button.trailer { border: 0; cursor: pointer; }
 .progress span { display: block; height: 100%; background: #fff; transition: width 0.4s ease; }
 .clues { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 18px; }
 .clues li::marker { font-family: var(--serif); }
-.names { font-family: var(--serif); font-size: clamp(32px, 3vw, 42px); line-height: 1.1; }
+.cast-names { font-family: var(--serif); font-size: clamp(32px, 3vw, 42px); line-height: 1.1; }
 .quote { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; }
 .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

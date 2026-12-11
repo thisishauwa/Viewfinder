@@ -19,7 +19,7 @@ npm run dev
 
 Your TMDB token is already in `.env.local` (git ignores that file). To change it, edit the `TMDB_TOKEN=` line and restart `npm run dev`.
 
-The token never reaches the browser. In dev, Vite proxies `/api/tmdb/*` and adds it (see `vite.config.ts`). In production, `api/tmdb/[...path].ts` does the same as a Vercel edge function.
+The token never reaches the browser. In dev, Vite proxies `/api/tmdb/*` and adds it (see `vite.config.ts`). In production, `api/tmdb.ts` does the same as a Vercel edge function.
 
 ## Deploy (Vercel)
 
