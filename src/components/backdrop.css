@@ -12,7 +12,8 @@
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.05) 55%, rgba(0,0,0,.55) 100%);
 }
+
 @media (max-width: 900px) {
-  .backdrop .layer.split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-  .backdrop .layer.split img + img { border-left: 0; border-top: 1px solid rgba(0,0,0,.6); }
+  /* Phones: darker at the top, where the headline sits on the still */
+  .backdrop .scrim { background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,.1) 55%, rgba(0,0,0,.5) 100%); }
 }

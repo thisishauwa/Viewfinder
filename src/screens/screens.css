@@ -107,9 +107,19 @@
 .overview { display: grid; gap: 6px; }
 .overview h3 { font-size: 18px; font-weight: 600; }
 .why { font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
-.pick-actions { display: grid; gap: 10px; }
-.pick-actions .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pick-actions .ghost { font-size: 17px; }
+.panel-foot { display: grid; gap: 10px; }
+.pick-actions { grid-template-columns: 1fr 1fr; }
+.pick-actions .save { grid-column: 1 / -1; }
+.pick-actions .ghost { font-size: 17px; white-space: nowrap; }
+.eyebrow { display: none; font-size: 14px; color: var(--muted); }
+.back-pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 14px;
+  border-radius: var(--r-pill); color: #fff; text-decoration: none; font-size: 16px; font-weight: 500;
+  background: rgba(16,16,16,.45); border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+.back-pill:hover { background: rgba(16,16,16,.6); }
+.back-label { display: none; }
 button.trailer { border: 0; cursor: pointer; }
 .player { padding: 0; border: 0; background: transparent; width: min(1100px, 94vw); max-width: none; overflow: visible; }
 .player::backdrop { background: rgba(0,0,0,.82); backdrop-filter: blur(6px); }
@@ -123,7 +133,7 @@ button.trailer { border: 0; cursor: pointer; }
 .watchlist { width: 100%; max-width: 880px; margin: 0 auto; display: grid; gap: 28px; align-content: start; }
 .wl-head { display: flex; align-items: center; gap: 20px; }
 .wl-head .icon-btn { background: var(--field); }
-.wl-head .count { margin-left: auto; font-size: 28px; font-weight: 600; }
+.wl-head .count { margin-left: auto; font-size: 16px; color: var(--muted); white-space: nowrap; }
 .tabs { display: flex; gap: 12px; }
 .tabs .btn { min-width: 140px; }
 .wl { list-style: none; margin: 0; padding: 0; }
@@ -140,7 +150,7 @@ button.trailer { border: 0; cursor: pointer; }
 .pill-btn:disabled { background: transparent; border: 1px solid var(--line); color: var(--muted); cursor: default; }
 .x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--muted); display: grid; place-items: center; }
 .x:hover { color: #fff; background: rgba(255,255,255,.08); }
-.empty-state { display: grid; gap: 12px; justify-items: start; padding: 48px 0; }
+.empty-state { display: grid; gap: 12px; justify-items: start; align-content: start; padding: 48px 0; }
 .title.small { font-size: 40px; }
 
 /* ---------- game show ---------- */
@@ -190,24 +200,6 @@ button.trailer { border: 0; cursor: pointer; }
 .mark.ok { background: #fff; color: #262626; border: 0; }
 
 /* ---------- narrow screens: her original mobile layout ---------- */
-@media (max-width: 900px) {
-  .split { grid-template-columns: minmax(0, 1fr); align-items: stretch; align-content: space-between; gap: 40px; }
-  .hero, .hero-col { justify-self: center; text-align: center; justify-items: center; }
-  .hero-col { width: 100%; justify-items: start; }
-  .hero-col .hero { justify-self: center; }
-  .display { font-size: clamp(56px, 15vw, 84px); }
-}
-@media (max-width: 600px) {
-  .stage { padding: 24px 16px 16px; }
-  .glass { border-radius: 32px; padding: 24px 22px; }
-  .sentence { font-size: 20px; row-gap: 10px; }
-  .sentence .chip { min-height: 42px; padding: 0 16px; }
-  .options { grid-template-columns: minmax(0, 1fr); }
-  .wl li { flex-wrap: wrap; gap: 16px; }
-  .wl .meta { flex: 1 1 140px; }
-  .tabs .btn { min-width: 0; flex: 1; }
-}
-
 /* ---------- desktop: everything fits one screen, nothing scrolls ----------
    Panels sit on the bottom edge, so when content changes (a verdict, another
    pick) it grows upwards and the headline above never jumps down. */
@@ -236,4 +228,111 @@ button.trailer { border: 0; cursor: pointer; }
   .hero.q { font-size: clamp(44px, 4.8vw, 76px); }
   .panel { gap: 18px; }
   .glass { padding: 26px 30px; }
+}
+
+/* ---------- phones and small tablets ----------
+   Built like an app: the still fills the top, the headline sits on it, and a
+   glass sheet rises from the bottom edge. Each sheet's main buttons are pinned
+   to the bottom of the screen; if the content is longer than the sheet, the
+   sheet scrolls under them. The page itself never scrolls. */
+@media (max-width: 900px) {
+  html, body, #root { height: 100%; overflow: hidden; }
+  .shell { height: 100dvh; }
+  .topbar { padding: 12px 16px 0; }
+  .logo { font-size: 21px; }
+  .stage { padding: 0; min-height: 0; }
+
+  .split { display: flex; flex-direction: column; align-items: stretch; height: 100%; min-height: 0; gap: 0; max-width: none; }
+  .split > .hero, .split > .hero-col { flex: none; padding: 14px 20px 18px; }
+  .split > .hero { text-align: center; max-width: none; align-self: stretch; }
+  .hero-col { justify-items: center; text-align: center; gap: 12px; }
+  .display { font-size: clamp(38px, 11.5vw, 50px); line-height: 1; }
+  .hero.q { font-size: clamp(30px, 8.6vw, 40px); max-width: 16ch; }
+
+  .split > .glass {
+    margin-top: auto; min-height: 0; max-height: 100%;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    display: flex; flex-direction: column; gap: 18px;
+    border-radius: 30px 30px 0 0; border-bottom: 0;
+    padding: 22px 20px 0;
+  }
+  .split > .glass::-webkit-scrollbar { display: none; }
+  .split > .glass > * { flex: none; }
+  .panel-foot {
+    position: sticky; bottom: 0; z-index: 2; margin: auto -20px 0; padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.82) 22px, rgba(10,10,10,.92) 100%);
+  }
+  .btn { min-height: 52px; font-size: 17px; }
+
+  /* Home */
+  .sentence { font-size: 19px; row-gap: 9px; }
+  .sentence .chip { min-height: 40px; padding: 0 14px; }
+  .more-toggle { min-height: 40px; font-size: 15px; }
+  /* Be more specific takes the whole screen below the bar */
+  .home-view:has(.is-more) > .hero { display: none; }
+  .home-view .glass.is-more { height: 100%; border-radius: 30px 30px 0 0; }
+  .more { gap: 14px; }
+  .more-foot { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* Pick: the still shows; "You might like" moves into the sheet */
+  .pick-view > .hero-col { flex: 1; align-content: start; justify-items: start; }
+  .pick-view > .hero-col .hero { display: none; }
+  .pick-view .back-label { display: inline; }
+  .pick-view > .glass { max-height: 68%; }
+  .eyebrow { display: block; margin-bottom: -10px; }
+  .film-title { font-size: 24px; }
+  .trailer { min-height: 44px; font-size: 16px; }
+  .tagline { font-size: 17px; }
+  .overview h3 { font-size: 16px; }
+  .pick-actions { grid-template-columns: 1fr 1fr; }
+  .pick-actions .save { grid-column: auto; order: 2; padding: 0 12px; font-size: 16px; white-space: nowrap; }
+  .pick-actions .another { order: 1; padding: 0 12px; font-size: 16px; }
+  .pick-view .back-pill { justify-self: start; }
+  .pick-actions .restart { display: none; }
+
+  /* Game show */
+  .show > .hero-col { justify-items: center; }
+  /* Keep the question readable over bright stills */
+  .show .hero.q, .split > .hero { text-shadow: 0 2px 18px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.5); }
+  .round-meta { justify-self: center; }
+  .show > .glass { gap: 14px; }
+  .options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .opt-card { min-height: 52px; padding: 12px 14px; border-radius: 16px; }
+  .versus { gap: 10px; }
+  .opt-card .mini { aspect-ratio: 16 / 9; }
+  .opt-card .val { font-size: 28px; }
+  .cast-names { font-size: 26px; }
+  .quote { font-size: 22px; }
+  .clues { font-size: 16px; }
+  .verdict { border-top: 0; gap: 6px; padding-top: 18px; }
+  .v-head { font-size: 28px; }
+  .verdict .label { font-size: 14px; }
+  .rundown li { font-size: 17px; padding: 10px 0; }
+  .rundown .num { font-size: 26px; }
+
+  /* Watchlist: the list scrolls under a fixed header */
+  .watchlist { height: 100%; min-height: 0; padding: 16px 16px 0; gap: 18px; grid-template-rows: auto auto minmax(0, 1fr); }
+  .wl, .empty-state { min-height: 0; overflow-y: auto; }
+  .empty-state { padding-top: 24px; }
+  .empty-state .title.small { font-size: 32px; }
+  .wl-head { gap: 14px; }
+  .wl-head .icon-btn { width: 44px; height: 44px; }
+  .wl-head .title { font-size: 40px; }
+  .wl li {
+    display: grid; grid-template-columns: 60px minmax(0, 1fr) 44px; column-gap: 14px; row-gap: 8px;
+    grid-template-areas: "poster meta x" "poster act x"; align-items: start; padding: 16px 0;
+  }
+  .wl .poster { grid-area: poster; width: 60px; }
+  .wl .meta { grid-area: meta; }
+  .wl .pill-btn { grid-area: act; justify-self: start; min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .wl .x { grid-area: x; }
+  .wl-title { font-size: 18px; }
+  .tabs .btn { min-width: 0; flex: 1; }
+}
+@media (max-width: 380px) {
+  .pick-actions .another svg { display: none; }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  .split > .hero { padding-block: 8px 12px; }
+  .display { font-size: 36px; }
 }

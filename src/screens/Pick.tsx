@@ -19,12 +19,13 @@ export function Pick({ film, mood, saved, busy, error, onAnother, onSave }: Prop
   const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${film.title} ${film.year} trailer`)}`
 
   return (
-    <section className="split">
+    <section className="split pick-view">
       <div className="hero-col">
-        <a href="#home" className="icon-btn" aria-label="Back to your mood"><ArrowLeft /></a>
+        <a href="#home" className="back-pill" aria-label="Start over"><ArrowLeft size={20} /><span className="back-label">start over</span></a>
         <h1 className="display hero">You <em>might</em> like</h1>
       </div>
       <article className="glass panel pick" aria-live="polite" aria-busy={busy}>
+        <p className="eyebrow">You might like</p>
         <header>
           <h2 className="film-title" title={`${film.title}, ${film.year}`}>{film.title}, <span className="yr">{film.year}</span></h2>
           <p className="label">Dir. <strong className="ink">{film.director}</strong> · {hm(film.runtime)} · {film.genres.slice(0, 2).join(', ')}</p>
@@ -41,16 +42,14 @@ export function Pick({ film, mood, saved, busy, error, onAnother, onSave }: Prop
         </div>
         <p className="why">{whyLine(mood, film)}</p>
         {error && <p className="error" role="alert">{error}</p>}
-        <div className="pick-actions">
-          <button type="button" className="btn block" onClick={onSave} disabled={saved}>
-            {saved ? <><Check /> on your watchlist</> : 'add to watchlist'}
+        <div className="panel-foot pick-actions">
+          <button type="button" className="btn save" onClick={onSave} disabled={saved}>
+            {saved ? <><Check /> saved</> : 'add to watchlist'}
           </button>
-          <div className="row">
-            <button type="button" className="btn ghost" onClick={onAnother} disabled={busy}>
-              <Shuffle size={20} /> {busy ? 'finding…' : 'another pick'}
-            </button>
-            <a href="#home" className="btn ghost"><Undo size={20} /> start over</a>
-          </div>
+          <button type="button" className="btn ghost another" onClick={onAnother} disabled={busy}>
+            <Shuffle size={20} /> {busy ? 'finding…' : 'another pick'}
+          </button>
+          <a href="#home" className="btn ghost restart"><Undo size={20} /> start over</a>
         </div>
       </article>
       {playing && film.trailer && <Trailer id={film.trailer} title={film.title} onClose={() => setPlaying(false)} />}

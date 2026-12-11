@@ -86,9 +86,11 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
           </ol>
           <p className="label">Five rounds. Right answers in a row stack a streak bonus. Best so far: <strong className="ink">{best}</strong></p>
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="btn block" type="button" onClick={start} disabled={phase === 'loading'}>
-            {phase === 'loading' ? 'Setting the stage…' : <>Roll the credits <Ticket /></>}
-          </button>
+          <div className="panel-foot">
+            <button className="btn block" type="button" onClick={start} disabled={phase === 'loading'}>
+              {phase === 'loading' ? 'Setting the stage…' : <>Roll the credits <Ticket /></>}
+            </button>
+          </div>
         </div>
       </section>
     )
@@ -112,7 +114,9 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
               </li>
             ))}
           </ul>
-          <button className="btn block" type="button" onClick={start}>Play another episode</button>
+          <div className="panel-foot">
+            <button className="btn block" type="button" onClick={start}>Play another episode</button>
+          </div>
         </div>
       </section>
     )
@@ -164,7 +168,7 @@ export function Show({ onBackdrop, onSave, savedIds }: Props) {
         )}
 
         {picked !== null && last && (
-          <div className="verdict" role="status">
+          <div className="verdict panel-foot" role="status">
             <p className="v-head">{last.right ? `Right. +${last.points}` : 'Not this time.'}</p>
             <p className="label">{factFor(last.film)}</p>
             <button className="btn block" type="button" onClick={next}>{i + 1 < rounds.length ? 'Next round' : 'See your score'}</button>

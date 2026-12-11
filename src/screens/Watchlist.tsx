@@ -15,9 +15,7 @@ export function Watchlist({ items, onToggle, onRemove }: Props) {
       <header className="wl-head">
         <a href="#home" className="icon-btn" aria-label="Back"><ArrowLeft /></a>
         <h1 className="title">Watchlist</h1>
-        <p className="count" aria-label={`${watched} of ${items.length} watched`}>
-          <span className="label">{watched}</span>/{items.length}
-        </p>
+        {items.length > 0 && <p className="count">{watched} of {items.length} watched</p>}
       </header>
       <div className="tabs" role="tablist" aria-label="Filter">
         <button role="tab" type="button" aria-selected={tab === 'yet'} className={`btn small ${tab === 'yet' ? '' : 'ghost'}`} onClick={() => setTab('yet')}>yet to watch</button>

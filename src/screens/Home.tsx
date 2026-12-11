@@ -27,7 +27,7 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
   const n = moreCount(mood.more)
 
   return (
-    <section className="split">
+    <section className="split home-view">
       <h1 className="display hero">
         What would you like <em>to&nbsp;see?</em>
       </h1>
@@ -92,6 +92,7 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
           </div>
         )}
 
+        <div className="panel-foot">
         {error && <p className="error" role="alert">{error}</p>}
         {view === 'more' ? (
           <button key="done" className="btn block" type="button" onClick={() => setView('sentence')}>Done</button>
@@ -100,6 +101,7 @@ export function Home({ mood, setMood, onGo, busy, error }: Props) {
             {busy ? 'Finding your film…' : 'show me the money'} {!busy && <ArrowRight />}
           </button>
         )}
+        </div>
       </form>
     </section>
   )
