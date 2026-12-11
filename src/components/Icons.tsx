@@ -40,3 +40,6 @@ export const Undo = ({ size }: P) => (
 export const ArrowRight = ({ size }: P) => (
   <svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 )
+export const Menu = ({ size }: P) => (
+  <svg {...base(size)}><path d="M4 8h16M4 16h16" /></svg>
+)

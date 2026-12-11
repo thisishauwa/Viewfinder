@@ -28,6 +28,7 @@ export type TListItem = {
   vote_average?: number; vote_count?: number; overview?: string
 }
 type TList = { results: TListItem[]; total_pages: number }
+type TImage = { file_path: string; width: number; iso_639_1: string | null; vote_average: number }
 type TVideo = { site: string; type: string; key: string; official?: boolean; iso_639_1?: string }
 type TDetail = TListItem & {
   runtime: number | null
@@ -39,6 +40,7 @@ type TDetail = TListItem & {
   production_countries?: { iso_3166_1: string }[]
   credits?: { cast: { name: string }[]; crew: { job: string; name: string }[] }
   videos?: { results: TVideo[] }
+  images?: { backdrops: TImage[] }
 }
 
 export const yearOf = (d?: string) => (d ? Number(d.slice(0, 4)) : 0)
@@ -51,7 +53,18 @@ function pickTrailer(vs: TVideo[] = []): string | undefined {
   return yt.filter((v) => ['Trailer', 'Teaser', 'Clip'].includes(v.type)).sort((a, b) => rank(a) - rank(b))[0]?.key
 }
 
+// TMDB's default still is sometimes small (Notorious's is 1470px wide), which
+// looks soft full-screen. Prefer a textless still at least 1920px wide,
+// best-voted first, and fall back to the default when there isn't one.
+function bestBackdrop(d: TDetail): string | null | undefined {
+  const sharp = (d.images?.backdrops ?? [])
+    .filter((b) => !b.iso_639_1 && b.width >= 1920)
+    .sort((a, b) => b.vote_average - a.vote_average || b.width - a.width)
+  return sharp[0]?.file_path ?? d.backdrop_path
+}
+
 function fromDetail(d: TDetail): Film {
+  const still = bestBackdrop(d)
   return {
     id: d.id,
     title: d.title,
@@ -66,8 +79,8 @@ function fromDetail(d: TDetail): Film {
     rating: d.vote_average,
     budget: d.budget || undefined,
     revenue: d.revenue || undefined,
-    backdrop: backdropUrl(d.backdrop_path, 'original'),
-    backdropSm: backdropUrl(d.backdrop_path),
+    backdrop: backdropUrl(still, 'original'),
+    backdropSm: backdropUrl(still),
     poster: d.poster_path ? `${IMG}w342${d.poster_path}` : undefined,
     trailer: pickTrailer(d.videos?.results),
   }
@@ -78,8 +91,9 @@ export async function getFilm(id: number): Promise<Film> {
   const hit = detailCache.get(id)
   if (hit) return hit
   const film = fromDetail(await get<TDetail>(`movie/${id}`, {
-    append_to_response: 'credits,videos',
+    append_to_response: 'credits,videos,images',
     include_video_language: 'en,null',
+    include_image_language: 'null',
   }))
   detailCache.set(id, film)
   return film

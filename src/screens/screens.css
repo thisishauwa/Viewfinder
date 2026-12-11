@@ -78,6 +78,7 @@
 }
 .pop .results { display: grid; gap: 2px; }
 .opt {
+  overflow-wrap: anywhere;
   display: flex; align-items: baseline; gap: 8px; justify-content: space-between;
   min-height: 44px; padding: 10px 16px; border: 0; border-radius: 14px;
   background: transparent; text-align: left; font-size: 17px; color: var(--ink);
@@ -92,7 +93,7 @@
 .empty { padding: 10px 16px; color: var(--muted); font-size: 15px; }
 
 /* ---------- pick ---------- */
-.film-title { font-size: clamp(26px, 2.4vw, 32px); font-weight: 600; line-height: 1.15; }
+.film-title { font-size: clamp(26px, 2.4vw, 32px); font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
 .film-title .yr { font-size: 0.6em; color: var(--ink); }
 .pick header { display: grid; gap: 6px; }
 .trailer {
@@ -129,7 +130,7 @@ button.trailer { border: 0; cursor: pointer; }
 .poster { width: 64px; aspect-ratio: 2 / 3; border-radius: 6px; object-fit: cover; flex: none; }
 .poster.drawn { background: #3d3d3d; display: flex; align-items: flex-end; padding: 6px; font-family: var(--serif); font-size: 11px; line-height: 1.1; }
 .meta { flex: 1; display: grid; gap: 2px; }
-.wl-title { font-size: 21px; font-weight: 500; }
+.wl-title { font-size: 21px; font-weight: 500; overflow-wrap: anywhere; }
 .pill-btn {
   min-height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 0;
   background: #5a5a5a; color: #fff; font-size: 15px; white-space: nowrap;
@@ -171,7 +172,7 @@ button.trailer { border: 0; cursor: pointer; }
 }
 .opt-card:hover { background: rgba(255,255,255,.16); }
 .opt-card[aria-disabled='true'] { cursor: default; }
-.opt-card .opt-title { font-size: 17px; font-weight: 600; line-height: 1.25; }
+.opt-card .opt-title { font-size: 17px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .opt-card .yr { font-size: 14px; }
 .opt-card .mini { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; margin-bottom: 4px; }
 .opt-card .val { font-family: var(--serif); font-size: 34px; line-height: 1; }
@@ -182,6 +183,7 @@ button.trailer { border: 0; cursor: pointer; }
 .verdict { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
 .v-head { font-family: var(--serif); font-size: 36px; line-height: 1; }
 .recap { list-style: none; margin: 0; padding: 0; }
+.recap li .grow { min-width: 0; overflow-wrap: anywhere; }
 .recap li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .mark { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.5); flex: none; }
 .mark.ok { background: #fff; color: #262626; border: 0; }
